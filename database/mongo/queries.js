@@ -85,3 +85,14 @@ db.products.insertOne({ _id: 99, name: 'Bad', price: NumberDecimal('-1'),
                         category: { ref: 777, name: '?' } });        // accepted!
 print('Negative price and missing category were accepted: ' + db.products.countDocuments({ _id: 99 }));
 db.products.deleteOne({ _id: 99 });
+
+
+// ---------- M8: rename a category - the copy in every product must be updated too ----------
+db.categories.updateOne({ _id: 2 }, { $set: { name: 'Notebooks' } });
+db.products.updateMany({ 'category.ref': 2 }, { $set: { 'category.name': 'Notebooks' } });
+printjson(db.products.find({ 'category.ref': 2 }, { _id: 0, name: 1, 'category.name': 1 }).toArray());
+db.categories.updateOne({ _id: 2 }, { $set: { name: 'Laptops' } });                      // rename back
+db.products.updateMany({ 'category.ref': 2 }, { $set: { 'category.name': 'Laptops' } });
+
+// ---------- M9: explain - does MongoDB use the tags index? ----------
+printjson(db.products.find({ tags: 'bestseller' }).explain('queryPlanner').queryPlanner.winningPlan);
