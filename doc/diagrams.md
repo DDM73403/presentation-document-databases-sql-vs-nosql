@@ -40,17 +40,18 @@ erDiagram
 One document holds the whole product. The category is a reference plus a copy of its name.
 
 ```mermaid
-flowchart LR
-    subgraph categories["collection: categories"]
-        C["_id: 2<br/>name: 'Laptops'"]
-    end
+flowchart TB
     subgraph products["collection: products (one document = one product)"]
-        P["_id: 3, name: 'UltraBook 14 Pro', price: 5499.00, stock: 4"]
+        direction TB
+        P["_id: 3<br/>name: 'UltraBook 14 Pro'<br/>price: 5499.00, stock: 4"]
         PC["category: { ref: 2, name: 'Laptops' }<br/>reference + copy of the name"]
         PT["tags: ['bestseller', 'laptop']<br/>array"]
         PA["attributes: { cpu: '8-core', ramGb: 16 }<br/>flexible fields"]
         PR["reviews: [ { author: 'Tinotenda', rating: 5 }, … ]<br/>embedded"]
         P --- PC --- PT --- PA --- PR
+    end
+    subgraph categories["collection: categories"]
+        C["_id: 2<br/>name: 'Laptops'"]
     end
     PC -. "ref (no foreign key)" .-> C
 ```
