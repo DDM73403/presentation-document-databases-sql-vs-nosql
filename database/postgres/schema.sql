@@ -32,3 +32,11 @@ CREATE TABLE review (
     rating     SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
     comment    VARCHAR(1000)
 );
+
+
+-- Indexes for the columns we filter and join on
+-- (PostgreSQL indexes primary keys and UNIQUE automatically, but not foreign keys)
+CREATE INDEX ix_product_category ON product (category_id);
+CREATE INDEX ix_product_price    ON product (price);
+CREATE INDEX ix_product_tag_tag  ON product_tag (tag);
+CREATE INDEX ix_product_attributes ON product USING GIN (attributes);
