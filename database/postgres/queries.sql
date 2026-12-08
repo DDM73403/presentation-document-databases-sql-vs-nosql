@@ -72,3 +72,25 @@ ROLLBACK;   -- undo both changes
 INSERT INTO category (name) VALUES ('Books');           -- duplicate name (UNIQUE)
 UPDATE product SET price = -1 WHERE id = 1;             -- negative price (CHECK)
 DELETE FROM category WHERE name = 'Laptops';            -- still has products (FOREIGN KEY)
+
+
+-- ---------- Q8: EXPLAIN - does PostgreSQL use the index? ----------
+EXPLAIN SELECT name FROM product WHERE category_id = 2;
+
+-- ---------- Q9: build a MongoDB-style document from relational rows ----------
+SELECT jsonb_build_object(
+         'name',  p.name,
+         'price', p.price,
+         'category', jsonb_build_object('ref', c.id, 'name', c.name),
+         'tags', (SELECT jsonb_agg(t.tag ORDER BY t.tag)
+                    FROM product_tag t
+                   WHERE t.product_id = p.id)
+       ) AS product_document
+  FROM product p
+  JOIN category c ON c.id = p.category_id
+ WHERE p.id = 3;
+
+-- ---------- Q10: rename a category - ONE row changes ----------
+UPDATE category SET name = 'Notebooks' WHERE id = 2;
+SELECT p.name, c.name AS category FROM product p JOIN category c ON c.id = p.category_id WHERE c.id = 2;
+UPDATE category SET name = 'Laptops' WHERE id = 2;   -- rename back
