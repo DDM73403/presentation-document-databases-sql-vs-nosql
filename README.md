@@ -19,7 +19,7 @@ Individual work is visible in the commit history. Each of us has a full copy of 
 
 - GitHub repository (Daisy D Mwale, 73403): https://github.com/DDM73403/presentation-document-databases-sql-vs-nosql
 - GitHub repository (Kunashe Mutabeni, 73477): https://github.com/kuna73477/presentation-document-databases-sql-vs-nosql
-- YouTube recording: VIDEO_LINK_HERE
+- YouTube recording: https://youtu.be/zJUbx9OTQzg?is=OXGiECLTKIhiepjg
 - PowerPoint (editable, with speaker notes): [presentation .pptx](presentation%20.pptx)
 
 ## Learning objectives
