@@ -19,8 +19,8 @@ Individual work is visible in the commit history. Each of us has a full copy of 
 
 - GitHub repository (Daisy D Mwale, 73403): https://github.com/DDM73403/presentation-document-databases-sql-vs-nosql
 - GitHub repository (Kunashe Mutabeni, 73477): https://github.com/kuna73477/presentation-document-databases-sql-vs-nosql
-- YouTube recording: https://youtu.be/zJUbx9OTQzg?is=OXGiECLTKIhiepjg
-- PowerPoint (editable, with speaker notes): [presentation .pptx](presentation%20.pptx)
+- YouTube recording: https://youtu.be/zJUbx9OTQzg
+- PowerPoint (editable, with speaker notes): [presentation.pptx](presentation.pptx)
 
 ## Learning objectives
 
@@ -35,19 +35,19 @@ After watching, you should be able to:
 
 ## Contents and timestamps
 
-Planned times, will be updated after the recording.
+Approximate times in the video (about 55 minutes in total):
 
 - 00:00 Introduction: team, learning objectives, basic terms, what SQL vs NoSQL means, our example shop (slides 1–7)
-- 08:00 Part 1: Relational databases and SQL: key terms, tables, normalisation, JOIN, constraints, transactions, indexes (slides 8–16)
-- 22:00 Part 2: Document databases (MongoDB): key terms, documents, queries, aggregation, indexes, transactions, scaling (slides 17–25)
-- 36:00 Part 3: Modelling the same data twice: embedding vs references, denormalisation, schema, diagrams, who checks the rules (slides 26–37)
-- 55:00 Conclusions: comparison, common mistakes, when to use which, summary, references (slides 38–43)
+- 07:40 Part 1: Relational databases and SQL: key terms, tables, normalisation, JOIN, constraints, transactions, indexes (slides 8–16)
+- 20:25 Part 2: Document databases (MongoDB): key terms, documents, queries, aggregation, indexes, transactions, scaling (slides 17–25)
+- 33:25 Part 3: Modelling the same data twice: embedding vs references, denormalisation, schema, diagrams, who checks the rules (slides 26–37)
+- 49:30 Conclusions: comparison, common mistakes, when to use which, summary, references (slides 38–43)
 
 ## Repository structure
 
 | Path | Content |
 |---|---|
-| `presentation .pptx` | Slides with full speaker notes |
+| `presentation.pptx` | Slides with full speaker notes |
 | `database/postgres/schema.sql` | The 4 tables (category, product, product_tag, review), constraints and indexes |
 | `database/postgres/queries.sql` | Example data and queries Q1–Q10 shown on the slides |
 | `database/mongo/queries.js` | The same data as MongoDB documents and queries M1–M9 |
